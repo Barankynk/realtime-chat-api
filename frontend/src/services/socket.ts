@@ -2,12 +2,12 @@ import { io, type Socket } from "socket.io-client";
 import { API_BASE_URL } from "./api";
 
 let socket: Socket | null = null;
-let socketUserId: string | null = null;
+let socketToken: string | null = null;
 
-export function getSocket(userId?: string): Socket {
-  const normalizedUserId = userId?.trim();
+export function getSocket(token?: string): Socket {
+  const normalizedToken = token?.trim();
 
-  if (!socket || (normalizedUserId && socketUserId !== normalizedUserId)) {
+  if (!socket || (normalizedToken && socketToken !== normalizedToken)) {
     if (socket) {
       socket.disconnect();
     }
@@ -15,9 +15,9 @@ export function getSocket(userId?: string): Socket {
     socket = io(API_BASE_URL, {
       autoConnect: true,
       transports: ["websocket"],
-      query: normalizedUserId ? { userId: normalizedUserId } : undefined,
+      auth: normalizedToken ? { token: normalizedToken } : undefined,
     });
-    socketUserId = normalizedUserId ?? null;
+    socketToken = normalizedToken ?? null;
   }
 
   return socket;

@@ -3,6 +3,7 @@ import "dotenv/config";
 const port = Number(process.env.PORT);
 const nodeEnv = process.env.NODE_ENV;
 const rawCorsOrigins = process.env.CORS_ORIGINS;
+const jwtSecret = process.env.JWT_SECRET;
 
 const corsOrigins =
   rawCorsOrigins && rawCorsOrigins.trim().length > 0
@@ -14,4 +15,6 @@ export const config = {
   nodeEnv: nodeEnv ?? "development",
   isDev: (nodeEnv ?? "development") === "development",
   corsOrigins,
+  jwtSecret: jwtSecret?.trim() || "dev-chat-secret-change-me",
+  jwtExpiresIn: "7d",
 } as const;

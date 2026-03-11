@@ -22,11 +22,11 @@ export async function createPrivateConversation(
   res: Response
 ) {
   try {
-    const currentUserId = String(req.headers["x-user-id"] ?? "").trim();
+    const currentUserId = req.authUser?.userId;
     const targetUserId = req.body?.userId?.trim();
 
     if (!currentUserId) {
-      return res.status(400).json({ message: "x-user-id header is required" });
+      return res.status(401).json({ message: "Unauthorized" });
     }
 
     if (!targetUserId) {

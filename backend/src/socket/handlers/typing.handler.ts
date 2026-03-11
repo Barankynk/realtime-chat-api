@@ -2,8 +2,6 @@ import type { Socket } from "socket.io";
 
 type TypingPayload = {
   conversationId: string;
-  userId: string;
-  username: string;
 };
 
 const SOCKET_EVENTS = {
@@ -15,8 +13,8 @@ const SOCKET_EVENTS = {
 export function registerTypingHandlers(socket: Socket): void {
   socket.on(SOCKET_EVENTS.typingStart, (payload: TypingPayload) => {
     const conversationId = payload?.conversationId?.trim();
-    const userId = payload?.userId?.trim();
-    const username = payload?.username?.trim();
+    const userId = String(socket.data.userId ?? "").trim();
+    const username = String(socket.data.username ?? "").trim();
 
     if (!conversationId || !userId || !username) {
       return;
@@ -32,8 +30,8 @@ export function registerTypingHandlers(socket: Socket): void {
 
   socket.on(SOCKET_EVENTS.typingStop, (payload: TypingPayload) => {
     const conversationId = payload?.conversationId?.trim();
-    const userId = payload?.userId?.trim();
-    const username = payload?.username?.trim();
+    const userId = String(socket.data.userId ?? "").trim();
+    const username = String(socket.data.username ?? "").trim();
 
     if (!conversationId || !userId || !username) {
       return;

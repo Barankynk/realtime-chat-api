@@ -3,7 +3,6 @@ import { prisma } from "../../shared/index.js";
 
 type SendMessagePayload = {
   conversationId: string;
-  senderId: string;
   content: string;
 };
 
@@ -15,7 +14,7 @@ const SOCKET_EVENTS = {
 export function registerMessageHandlers(io: Server, socket: Socket): void {
   socket.on(SOCKET_EVENTS.messageSend, async (payload: SendMessagePayload) => {
     const conversationId = payload?.conversationId?.trim();
-    const senderId = payload?.senderId?.trim();
+    const senderId = String(socket.data.userId ?? "").trim();
     const content = payload?.content?.trim();
 
     if (!conversationId || !senderId || !content) {

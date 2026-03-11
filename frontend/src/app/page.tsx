@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -6,6 +6,7 @@ import { login } from "@/services/api";
 import type { User } from "@/types/chat";
 
 const USER_STORAGE_KEY = "chat_user";
+const TOKEN_STORAGE_KEY = "chat_token";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -26,8 +27,11 @@ export default function LoginPage() {
     setError(null);
 
     try {
-      const user: User = await login({ username: trimmedUsername });
+      const { user, token }: { user: User; token: string } = await login({
+        username: trimmedUsername,
+      });
       localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
       router.push("/chat");
     } catch {
       setError("Giris basarisiz. Lütfen tekrar deneyin.");

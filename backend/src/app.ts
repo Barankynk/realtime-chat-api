@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { config } from "./config/index.js";
-import { logger } from "./middleware/index.js";
+import { logger, requireAuth } from "./middleware/index.js";
 import authRouter from "./modules/auth/auth.routes.js";
 import conversationsRouter from "./modules/conversations/conversations.routes.js";
 import messagesRouter from "./modules/messages/messages.routes.js";
@@ -22,9 +22,9 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/auth", authRouter);
-app.use("/users", usersRouter);
-app.use("/conversations", conversationsRouter);
-app.use("/conversations", messagesRouter);
-app.use("/messages", messagesRouter);
+app.use("/users", requireAuth, usersRouter);
+app.use("/conversations", requireAuth, conversationsRouter);
+app.use("/conversations", requireAuth, messagesRouter);
+app.use("/messages", requireAuth, messagesRouter);
 
 export default app;

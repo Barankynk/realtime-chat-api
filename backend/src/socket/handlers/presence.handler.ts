@@ -13,8 +13,7 @@ function emitPresence(io: Server): void {
 }
 
 export function registerPresenceHandlers(io: Server, socket: Socket): void {
-  const rawUserId = socket.handshake.query.userId;
-  const userId = typeof rawUserId === "string" ? rawUserId.trim() : "";
+  const userId = String(socket.data.userId ?? "").trim();
 
   if (!userId) {
     return;
